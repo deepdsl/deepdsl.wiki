@@ -23,15 +23,15 @@ An example use is ```Layer.precision(y)(network(x))```, where ```network``` is a
 This is an expression that computes the top-1 accuracy, where ```y_label``` is a vector of N labels (instead of the indicator matrix as in previous cases). 
 It is more flexible. For example, ```Accuracy(y_label, network(x), 5)``` computes top-5 accuracy. 
 
-### Layer.full(name, M)
+### Layer.full(name, m)
 
 This returns a tensor to tensor function that represents a fully connected layer with output dimension ```M```.
 The weight parameter is initialized using Xavier algorithm and bias is initialized as 0.
 
 For example, if ```x``` is a N x 100 matrix, then ```Layer.full("fc", 80)(x)``` will return a N x 80 matrix. 
 
-### Layer.full(name, M, weight, bias)
+### Layer.full(name, m, weight, bias)
 
 This also allows alternative initialization for weight and bias parameter.
 
-For example, ```Layer.full("fc", K, Param.gaussian(0.01f), Param.const(0.1f, 2, 0))``` initialize weight with Gaussian distribution with std 0.01 and bias with constant 0.1 and learn rate multiplier 2 and decay multiplier 0. 
+For example, ```Layer.full("fc", 80, Param.gaussian(0.01f), Param.const(0.1f, 2, 0))``` initialize weight with Gaussian distribution with std 0.01 and bias with constant 0.1 and learn rate multiplier 2 and decay multiplier 0. 
