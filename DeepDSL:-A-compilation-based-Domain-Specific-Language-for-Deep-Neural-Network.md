@@ -18,10 +18,10 @@ An example use is ```Layer.log_loss(y) o softmax```, where ```softmax``` is a te
 It returns a tensor to scalar function that computes the top-1 accuracy and its ```y``` is similar to the ```y``` in ```Layer.loss(y)```.
 An example use is ```Layer.precision(y)(network(x))```, where ```network``` is a tensor function representing a deep neural network and x is a tensor representing the training images.
 
-### Accuracy(y_label, network(x), 1)
+### Accuracy(network(x), y_label, 1)
 
 This is an expression that computes the top-1 accuracy, where ```y_label``` is a vector of N labels (instead of the indicator matrix as in previous cases). 
-It is more flexible. For example, ```Accuracy(y_label, network(x), 5)``` computes top-5 accuracy. 
+It is more flexible. For example, ```Accuracy(network(x), y_label, 5)``` computes top-5 accuracy. 
 
 ### Layer.full(name, m)
 
