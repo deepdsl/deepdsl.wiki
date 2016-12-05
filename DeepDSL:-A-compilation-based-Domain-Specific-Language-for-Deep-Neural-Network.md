@@ -50,24 +50,24 @@ This returns a tensor function that represents a softmax layer.
 
 This returns a tensor function that represents a log_softmax layer.
 
-### CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int)
+### ```CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int)```
 
 This returns a tensor function that represents a convolution layer with ```kernelSize``` for width and height of the convolution kernel (or filter) and ```outputChannel``` for the size of the output channel.
 Weights are initialized using Xavier initializer and bias is initialized to 0. 
 
-### CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int, stride: Int, padding: Int)
+### ```CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int, stride: Int, padding: Int)```
 
 This has additional stride and padding parameters but otherwise the same as the previous method.
 
-### CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int, stride: Int, padding: Int, weight: Param, bias: Param)
+### ```CudaLayer.convolv(name: String, kernelSize: Int, outputChannel: Int, stride: Int, padding: Int, weight: Param, bias: Param)```
 
 This has additional weight and bias parameters to specify the initialization of weights and biases (see the example in Layer.full method) but otherwise the same as the previous method.
 
-### CudaLayer.max_pool(k: Int)
+### ```CudaLayer.max_pool(k: Int)```
 
 This returns a tensor function that represents a max pooling layer with a k x k kernel, stride k, and padding 0. 
 
-### CudaLayer.max_pool(k: Int, stride: Int, padding: Int)
+### ```CudaLayer.max_pool(k: Int, stride: Int, padding: Int)```
 
 This has additional stride and padding parameters but otherwise the same as the previous method.
 
