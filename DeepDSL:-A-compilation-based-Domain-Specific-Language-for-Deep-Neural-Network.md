@@ -75,7 +75,7 @@ This has additional stride and padding parameters but otherwise the same as the 
 
 This returns a tensor function that represents an average pooling layer with with a k x k kernel and specific stride and padding.
 
-### ```CudaLayer.tanh(n: Int)```, ```CudaLayer.sigmoid(n: Int)```, ```CudaLayer.relu(n: Int)``` 
+### ```CudaLayer.tanh(n: Int)```, ```CudaLayer.sigmoid(n: Int)```, ```CudaLayer.relu(n: Int)```, ```CudaLayer.clipped_relu(n: Int)``` 
 
 These are activation functions with ```n``` dimensions.
 For example, CudaLayer.relu(4) and CudaLayer.relu(2) represent ReLU layers with 4 and 2 dimensional tensors as inputs respectively.
