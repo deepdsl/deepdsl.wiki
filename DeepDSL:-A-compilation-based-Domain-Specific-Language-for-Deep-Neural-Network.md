@@ -2,9 +2,9 @@
 
 ### Layer.loss(y) 
 
-It returns a tensor to scalar function that computes the training loss, where ```y``` is an indicator matrix of size (N x K), N is the batch size and K is the number classes. 
+It returns a tensor to scalar function that computes the training loss, where ```y``` is an indicator matrix of size (N x K), N is the batch size, and K is the number classes. 
 
-```y``` corresponds to the labels of the training data. For example, if the label of an image is 3 in a 10-class data set, then that label is represented as in indicator vector in ```y``` of the form ```[0 0 1 0 0 0 0 0 0 0]```. 
+```y``` corresponds to the labels of the training data. For example, if the label of an image is 3 in a 10-class data set, then that label is represented as as indicator vector ```[0 0 1 0 0 0 0 0 0 0]```. 
 
 An example use is ```Layer.loss(y) o log_softmax```, where ```log_softmax``` is a tensor function representing log softmax layer. 
 
