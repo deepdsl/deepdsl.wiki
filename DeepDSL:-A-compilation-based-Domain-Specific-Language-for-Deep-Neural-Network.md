@@ -26,7 +26,7 @@ It is more flexible. For example, ```Accuracy(network(x), y_label, 5)``` compute
 ### Layer.full(name, m)
 
 This returns a tensor to tensor function that represents a fully connected layer with output dimension ```M```.
-The weight parameter is initialized using Xavier algorithm and bias is initialized as 0.
+The weight parameter is initialized using Xavier initializer and bias is initialized to 0.
 
 For example, if ```x``` is a N x 100 matrix, then ```Layer.full("fc", 80)(x)``` will return a N x 80 matrix. 
 
@@ -41,3 +41,36 @@ For example, ```Layer.full("fc", 80, Param.gaussian(0.01f), Param.const(0.1f, 2,
 This returns a tensor function that flattens the dimension cut, cut+1, .., numOfDim-1 of a tensor into one dimension and keeps the dimension 0, 1, .., cut-1.
 
 For example ```Layer.flatten(4, 1)(x)``` flattens a 4-D tensor ```x``` into a 2-D tensor so that the dimension 0 of ```x``` is kept and dimension 1, 2, and 3 of ```x``` are flattened into 1 dimension.
+
+### CudaLayer.softmax
+
+This returns a tensor function that represents a softmax layer.
+
+### CudaLayer.log_softmax.
+
+This returns a tensor function that represents a log_softmax layer.
+
+### CudaLayer.convolv(name, kernelSize, outputChannel)
+
+This returns a tensor function that represents a convolution layer with ```kernelSize``` for width and height of the convolution kernel (or filter) and ```outputChannel``` for the size of the output channel.
+Weights are initialized using Xavier initializer and bias is initialized to 0. 
+
+### CudaLayer.convolv(name, kernelSize, outputChannel, stride, padding)
+
+This has additional stride and padding parameters but otherwise the same as the previous method.
+
+### CudaLayer.convolv(name, kernelSize, outputChannel, stride, padding, weight, bias)
+
+This has additional weight and bias parameters to specify the initialization of weights and biases (see the example in Layer.full method) but otherwise the same as the previous method.
+
+### CudaLayer.max_pool(k)
+
+This returns a tensor function that represents a max pooling layer with a k x k kernel, stride k, and padding 0. 
+
+### CudaLayer.max_pool(k, stride, padding)
+
+This has additional stride and padding parameters but otherwise the same as the previous method.
+
+### CudaLayer.av_pool(k, stride, padding)
+
+This returns a tensor function that represents an average pooling layer with with a k x k kernel and specific stride and padding.
