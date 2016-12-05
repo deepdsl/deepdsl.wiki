@@ -74,3 +74,25 @@ This has additional stride and padding parameters but otherwise the same as the 
 ### CudaLayer.av_pool(k, stride, padding)
 
 This returns a tensor function that represents an average pooling layer with with a k x k kernel and specific stride and padding.
+
+### CudaLayer.tanh(n), CudaLayer.sigmoid(n), CudaLayer.relu(n), CudaLayer.clipped_relu(n)
+
+These are activation functions with ```n``` dimensions.
+For example, CudaLayer.relu(4) and CudaLayer.relu(2) represent ReLU layers with 4 and 2 dimensional tensors as inputs respectively.
+
+### CudaLayer.lrn(N, alpha, beta)
+
+This returns a tensor function that represents a local response normalization layer.
+
+### CudaLayer.dropout(n, ratio)
+
+This returns a tensor function that represents a dropout layer.
+
+### CudaLayer.batch_norm(name, gamma, beta)
+
+This returns a tensor function that represents a batch normalization layer. The first parameter is a string name to the layer. We need to uniquely name each batch normalization layer since its running mean and variance need to be saved after training. The parameter ```gamma``` and ```beta``` may also be called scale and bias.
+
+### CudaLayer.concat(lst: Vec*)
+
+This method returns a tensor that represents the concatenation of a list of tensors -- ```lst``` (note that the type of tensor in DeepDSL is ```Vec```). 
+
