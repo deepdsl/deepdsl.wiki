@@ -40,4 +40,4 @@ For example, ```Layer.full("fc", 80, Param.gaussian(0.01f), Param.const(0.1f, 2,
 
 This returns a tensor function that flattens the dimension cut, cut+1, .., numOfDim-1 of a tensor into one dimension and keeps the dimension 0, 1, .., cut-1.
 
-For example ```flatten(4, 1)(x)``` flattens a 4-D tensor ```x``` into a 2-D tensor so that the dimension 0 of ```x``` is kept and dimension 1, 2, and 3 of ```x``` are flattened into 1 dimension.
+For example ```Layer.flatten(4, 1)(x)``` flattens a 4-D tensor ```x``` into a 2-D tensor so that the dimension 0 of ```x``` is kept and dimension 1, 2, and 3 of ```x``` are flattened into 1 dimension.
